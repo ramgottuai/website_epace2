@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Capabilities – ePace Technologies, Inc.</title>
+  <meta name="description" content="ePace Technologies offers AI transformation capabilities: Intelligent Applications, Quality & AI Assurance, Agentic AI & Automation, AI-Powered Data & Analytics, and Salesforce & Agentforce." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2300c8e0'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='14'>eP</text></svg>" />
+  <style>
+    .service-section { padding: 70px 0; border-top: 1px solid var(--gray-200); }
+    .service-section:nth-of-type(odd)  { background: var(--gray-50); }
+    .service-section:nth-of-type(even) { background: #fff; }
+    .service-section-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .back-to-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 26px; font-size: 13px; font-weight: 600;
+      color: var(--blue); text-decoration: none; transition: gap 0.2s;
+    }
+    .back-to-top:hover { gap: 10px; }
+
+    /* ----- Overview slide (matches reference image) ----- */
+    .ov-slide {
+      background: linear-gradient(180deg,#13327d 0%,#0f2660 100%);
+      border-radius: 14px; padding: 36px 32px 30px;
+      box-shadow: 0 18px 60px rgba(11,31,58,0.3);
+      color: #fff; position: relative; overflow: hidden;
+    }
+    .ov-slide::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 800px 500px at 50% 110%, rgba(26,86,219,0.18) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .ov-head { position:relative; z-index:2; text-align:center; padding:0 0 18px; }
+    .ov-head h3 {
+      font-size:1.85rem; color:#fff; font-family:'Plus Jakarta Sans',sans-serif;
+      font-weight:800; margin-bottom:6px; letter-spacing:-0.4px;
+    }
+    .ov-head .ov-sub { color:rgba(255,255,255,0.7); font-size:14.5px; }
+
+    /* Value-chain top card (white pill-shape with 4 value props) */
+    .vc-card {
+      position:relative; z-index:2;
+      background:#fff; border-radius:60px;
+      padding:22px 30px;
+      margin: 0 auto 22px;
+      max-width: 100%;
+      box-shadow:0 14px 40px rgba(0,0,0,0.12);
+    }
+    .vc-grid {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:16px; align-items:flex-start; position:relative;
+    }
+    .vc-grid::before {
+      content:''; position:absolute; top:46px; left:8%; right:8%;
+      border-top:2px dashed #cbd5e1; z-index:0;
+    }
+    .vc-item { text-align:center; position:relative; z-index:1; padding:0 6px; }
+    .vc-icon {
+      width:56px; height:56px; border-radius:50%;
+      background:#f1f5f9; border:2px solid #fff;
+      box-shadow:0 4px 12px rgba(11,31,58,0.10);
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 10px; color:#1a3a6b;
+    }
+    .vc-icon svg { width:26px; height:26px; }
+    .vc-photo {
+      width:120px; height:78px; border-radius:10px;
+      object-fit:cover; display:block; margin:0 auto 12px;
+      box-shadow:0 6px 18px rgba(11,31,58,0.18);
+      border:2px solid #fff;
+    }
+    .vc-text {
+      font-size:12.8px; line-height:1.5; color:#334155;
+      font-weight:600; max-width:210px; margin:0 auto;
+    }
+    .vc-text strong { color:#0b1f3a; }
+
+    /* 5-column board */
+    .ov-side-label {
+      position:absolute; left:14px; top:50%;
+      transform:translateY(-50%) rotate(-90deg);
+      transform-origin:center center;
+      font-size:10.5px; font-weight:700; letter-spacing:2px;
+      color:rgba(255,255,255,0.55); text-transform:uppercase;
+      white-space:nowrap; z-index:3;
+    }
+    .ov-grid {
+      position:relative; z-index:2;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+      margin: 0 0 14px;
+    }
+    .ov-col {
+      background:rgba(255,255,255,0.04);
+      border:1.5px dashed rgba(255,255,255,0.22);
+      border-radius:14px;
+      padding:24px 12px 16px;
+      display:flex; flex-direction:column; gap:8px;
+      position:relative;
+    }
+    .ov-col::before {
+      content:''; position:absolute; top:-8px; left:50%;
+      transform:translateX(-50%);
+      width:14px; height:14px; border-radius:50%;
+      background:#20C9A7;
+      box-shadow:0 0 0 4px rgba(32,201,167,0.25);
+    }
+    .ov-col h4 {
+      color:#fff; font-size:14px; font-weight:800;
+      text-align:center; padding:4px 0 10px; margin:0;
+      letter-spacing:-0.2px; line-height:1.25;
+      min-height:42px; display:flex; align-items:center; justify-content:center;
+    }
+    /* item labels — read-only, NOT links */
+    .ov-col .item {
+      background:#fff; color:#1e293b;
+      font-size:12px; font-weight:600;
+      padding:8px 8px; border-radius:6px;
+      text-align:center; line-height:1.3;
+      cursor:default; user-select:none;
+    }
+    .ov-col .item.hl { background:#dbeafe; color:#1e3a8a; }
+
+    /* Learn More button at bottom of each column */
+    .ov-col .learn-more {
+      margin-top:auto; align-self:center;
+      display:inline-flex; align-items:center; gap:6px;
+      background:#fff; color:#0f2660;
+      font-size:11.5px; font-weight:800;
+      padding:8px 14px; border-radius:50px;
+      text-decoration:none; letter-spacing:0.3px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow:0 3px 10px rgba(0,0,0,0.18);
+      margin-top:10px;
+    }
+    .ov-col .learn-more:hover {
+      background:#20C9A7; color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 8px 20px rgba(32,201,167,0.35);
+    }
+    .ov-col .learn-more svg { width:11px; height:11px; }
+
+    /* Footer strip */
+    .ov-foot {
+      position:relative; z-index:2; margin-top:14px;
+      background:#1453d6;
+      border-radius:6px; padding:13px 18px;
+      font-size:13px; color:#fff; font-weight:700;
+      text-align:center; letter-spacing:0.4px;
+      box-shadow:0 6px 18px rgba(20,83,214,0.3);
+    }
+
+    /* hidden detail sections — shown only via hash navigation */
+    .service-section { display:none; }
+    .service-section.is-active { display:block; }
+
+    @media (max-width: 1000px) {
+      .ov-grid { grid-template-columns:repeat(2,1fr); }
+      .vc-grid { grid-template-columns:repeat(2,1fr); }
+      .vc-grid::before { display:none; }
+      .vc-card { border-radius:24px; }
+    }
+    @media (max-width: 600px) {
+      .ov-grid { grid-template-columns:1fr; }
+      .vc-grid { grid-template-columns:1fr; }
+      .ov-slide { padding: 28px 18px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span>📞 <a href="tel:9725258919">(972) 525-8919</a></span>
+        <span>✉ <a href="mailto:info@epacetech.com">info@epacetech.com</a></span>
+        <span>📍 Irving, TX 75038</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="ePace Technologies" style="height:60px;width:auto;display:block;" /></a>
+        <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="has-dropdown">
+            <a href="services.html" class="active">Capabilities ▾</a>
+            <ul class="dropdown">
+              <li><a href="services.html#it-solutions">IT Consulting & IT Staffing</a></li>
+              <li><a href="services.html#offshore-development">Offshore Development</a></li>
+              <li><a href="services.html#quality-ai-assurance">Quality &amp; AI Assurance</a></li>
+              <li><a href="services.html#agentic-ai-automation">Agentic AI &amp; Automation</a></li>
+              <li><a href="services.html#ai-powered-data-analytics">AI-Powered Data &amp; Analytics</a></li>
+              <li><a href="services.html#salesforce-agentforce">Salesforce &amp; Agentforce</a></li>
+            </ul>
+          </li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li class="has-dropdown"><a href="#">Employee &#9662;</a>
+              <ul class="dropdown">
+                <li><a href="#">Notices</a></li>
+                <li><a href="#">Referral Program</a></li>
+                <li><a href="#">Forms &amp; Documents</a></li>
+              </ul>
+            </li>
+            <li><a href="contact.html" class="btn btn-primary" style="padding:9px 20px;font-size:13px;">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW SECTION -->
+  <section id="services-overview" style="padding:48px 0 30px;background:#fff;">
+    <div class="container">
+      <!-- Recreated overview slide -->
+      <div class="ov-slide">
+        <div class="ov-head">
+          <h3>Our Transformation Capability Offerings</h3>
+          <div class="ov-sub">For Re-imagined Value Chain</div>
+        </div>
+
+        <!-- 6-column board (read-only items) -->
+        <div class="ov-grid">
+          <div class="ov-col">
+            <h4>IT Consulting & IT Staffing</h4>
+            <div class="item">IT Consulting &amp; Advisory</div>
+            <div class="item">IT Staffing &amp; Talent</div>
+            <div class="item hl">Executive Search</div>
+            <div class="item">Intelligent Applications</div>
+            <a href="services.html#it-solutions" class="learn-more" data-target="it-solutions">
+              Learn More
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </a>
+          </div>
+          <div class="ov-col">
+            <h4>Offshore Development</h4>
+            <div class="item">Dedicated Offshore Teams</div>
+            <div class="item">Nearshore Squads (LATAM)</div>
+            <div class="item">Hybrid Onshore-Offshore</div>
+            <div class="item">24/7 Delivery Pods</div>
+            <a href="services.html#offshore-development" class="learn-more" data-target="offshore-development">
+              Learn More
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </a>
+          </div>
+          <div class="ov-col">
+            <h4>Quality &amp; AI Assurance</h4>
+            <div class="item">Intelligent QE</div>
+            <div class="item">AI Assurance</div>
+            <div class="item hl">AI Governance</div>
+            <div class="item">DevSecOps</div>
+            <a href="services.html#quality-ai-assurance" class="learn-more" data-target="quality-ai-assurance">
+              Learn More
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </a>
+          </div>
+          <div class="ov-col">
+            <h4>Agentic AI &amp; Automation</h4>
+            <div class="item">Process Intelligence</div>
+            <div class="item">Document AI</div>
+            <div class="item">AI Operations</div>
+            <div class="item">AI Managed Services</div>
+            <a href="services.html#agentic-ai-automation" class="learn-more" data-target="agentic-ai-automation">
+              Learn More
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </a>
+          </div>
+          <div class="ov-col">
+            <h4>AI-Powered Data &amp; Analytics</h4>
+            <div class="item">Agentic Data Engineering</div>
+            <div class="item">Advanced Analytics</div>
+            <div class="item hl">Data Quality &amp; Governance</div>
+            <div class="item">Generative BI</div>
+            <a href="services.html#ai-powered-data-analytics" class="learn-more" data-target="ai-powered-data-analytics">
+              Learn More
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </a>
+          </div>
+          <div class="ov-col">
+            <h4>Salesforce &amp; Agentforce</h4>
+            <div class="item">AI-Powered CRM</div>
+            <div class="item">Data Cloud</div>
+            <div class="item">Industry Clouds</div>
+            <div class="item">Agentforce</div>
+            <a href="services.html#salesforce-agentforce" class="learn-more" data-target="salesforce-agentforce">
+              Learn More
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="ov-foot">
+          Architecture &amp; Consulting &nbsp;|&nbsp; Digital Transformation Assessment &nbsp;|&nbsp; Partnership Led Innovation
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IT SOLUTIONS — merged: IT Consulting + IT Staffing + Intelligent Applications -->
+  <section id="it-solutions" class="service-section">
+    <div class="service-section-inner">
+      <div class="svc-slide">
+        <div class="svc-slide-head">
+          <h2>IT Consulting & IT Staffing</h2>
+          <p>End-to-end IT consulting, talent and intelligent application services that transform business outcomes</p>
+        </div>
+
+        <div class="svc-tiles cols-3">
+          <div class="svc-tile"><h4>IT Consulting &amp; Advisory</h4><p>Digital transformation strategy, IT roadmaps, architecture reviews and program management.</p></div>
+          <div class="svc-tile"><h4>Cloud &amp; DevOps Advisory</h4><p>AWS / Azure / GCP migration strategy, FinOps, SRE and platform engineering.</p></div>
+          <div class="svc-tile"><h4>IT Staffing &amp; Talent</h4><p>Contract, contract-to-hire and direct placement of vetted IT professionals.</p></div>
+          <div class="svc-tile"><h4>Executive &amp; Specialized Search</h4><p>CTO, CIO, VP Engineering and AI / Cloud / Cybersecurity specialist placement.</p></div>
+          <div class="svc-tile"><h4>Intelligent Applications</h4><p>UI/UX modernization, conversational AI, application modernization and AI-driven integration.</p></div>
+          <div class="svc-tile"><h4>Conversational AI &amp; Integration</h4><p>Context-aware AI agents, dynamic API mediation and MCP-enabled communication.</p></div>
+        </div>
+
+        <div class="svc-kd-band">
+          <div class="svc-kd-title">Key Differentiators</div>
+          <div class="svc-kd-cards">
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>25+ Years Expertise</h5><p>IT, AI, Engineering &amp; Cloud</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>VIBE Framework</h5><p>For Apps, UX and Integration</p></div></div>
+          </div>
+          <div class="svc-kd-strip">Trusted by Dell, Verizon, Qualcomm, GE &amp; 100+ Fortune 500 enterprises &nbsp;|&nbsp; 2,000+ successful placements</div>
+        </div>
+
+        <div class="svc-bottom">
+          <div class="svc-outcomes">
+            <h4>Business Outcomes</h4>
+            <ul>
+              <li><strong>2,000+</strong> successful placements</li>
+              <li><strong>30%</strong> faster transformation programs</li>
+              <li><strong>25%</strong> reduction in total cost of ownership</li>
+              <li><strong>~35%</strong> growth in user engagement</li>
+            </ul>
+          </div>
+          <div class="svc-tech">
+            <h4>Technologies &amp; Key Partnerships</h4>
+            <div class="svc-tech-row">
+              <span class="svc-chip">AWS</span>
+              <span class="svc-chip">Microsoft Azure</span>
+              <span class="svc-chip">Google Cloud</span>
+              <span class="svc-chip">ServiceNow</span>
+              <span class="svc-chip">Salesforce</span>
+              <span class="svc-chip">Oracle</span>
+              <span class="svc-chip">SAP</span>
+              <span class="svc-chip">React</span>
+              <span class="svc-chip">Angular</span>
+              <span class="svc-chip">Python</span>
+              <span class="svc-chip">Node.js</span>
+              <span class="svc-chip">LangChain</span>
+              <span class="svc-chip">Bullhorn</span>
+              <span class="svc-chip">LinkedIn Recruiter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="services.html" class="back-to-top">&#8592; Back to all capabilities</a>
+    </div>
+  </section>
+
+  <!-- OFFSHORE DEVELOPMENT -->
+  <section id="offshore-development" class="service-section">
+    <div class="service-section-inner">
+      <div class="svc-slide">
+        <div class="svc-slide-head">
+          <h2>Offshore Development</h2>
+          <p>Dedicated global engineering teams across India and Latin America — up to 70% cost savings with US oversight and 24/7 delivery.</p>
+        </div>
+
+        <div class="svc-tiles cols-3">
+          <div class="svc-tile"><h4>Dedicated Offshore Teams</h4><p>Long-running engineering pods in India tuned to your stack and SDLC.</p></div>
+          <div class="svc-tile"><h4>Nearshore Squads (LATAM)</h4><p>Mexico, Brazil, Dominican Republic, Guatemala, Guyana &amp; Saint Lucia — same-time-zone collaboration with US teams.</p></div>
+          <div class="svc-tile"><h4>Hybrid Onshore-Offshore</h4><p>Onshore leads with offshore delivery for the right cost-quality balance.</p></div>
+          <div class="svc-tile"><h4>Build-Operate-Transfer</h4><p>Stand up your captive center; we transfer ownership when you're ready.</p></div>
+          <div class="svc-tile"><h4>24/7 Delivery Model</h4><p>Follow-the-sun engineering across India + Americas time zones.</p></div>
+          <div class="svc-tile"><h4>Engineering CoEs</h4><p>Centers of Excellence for AI/ML, Cloud, Data and Quality Engineering.</p></div>
+        </div>
+
+        <div class="svc-kd-band">
+          <div class="svc-kd-title">Key Differentiators</div>
+          <div class="svc-kd-cards">
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>US-Managed Governance</h5><p>Onshore PMs &amp; QA; transparent reporting</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>8 Global Delivery Centers</h5><p>India + LATAM &amp; Caribbean presence</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>Time-Zone Aligned</h5><p>Real-time LATAM collaboration</p></div></div>
+          </div>
+          <div class="svc-kd-strip">70% cost savings &nbsp;|&nbsp; 500+ engineers &nbsp;|&nbsp; 24/7 coverage &nbsp;|&nbsp; SOC2 / ISO compliant delivery</div>
+        </div>
+
+        <div class="svc-bottom">
+          <div class="svc-outcomes">
+            <h4>Business Outcomes</h4>
+            <ul>
+              <li><strong>70%</strong> development cost savings</li>
+              <li><strong>500+</strong> dedicated engineers</li>
+              <li><strong>24/7</strong> global coverage</li>
+              <li><strong>8</strong> countries served</li>
+            </ul>
+          </div>
+          <div class="svc-tech">
+            <h4>Delivery Locations</h4>
+            <ul class="loc-list">
+              <li><span class="loc-flag">🇺🇸</span><span class="loc-city">United States</span></li>
+              <li><span class="loc-flag">🇮🇳</span><span class="loc-city">India <small>(Hyderabad &amp; Vijayawada)</small></span></li>
+              <li><span class="loc-flag">🇲🇽</span><span class="loc-city">Mexico</span></li>
+              <li><span class="loc-flag">🇧🇷</span><span class="loc-city">Brazil</span></li>
+              <li><span class="loc-flag">🇩🇴</span><span class="loc-city">Dominican Republic</span></li>
+              <li><span class="loc-flag">🇬🇹</span><span class="loc-city">Guatemala</span></li>
+              <li><span class="loc-flag">🇬🇾</span><span class="loc-city">Guyana</span></li>
+              <li><span class="loc-flag">🇱🇨</span><span class="loc-city">Saint Lucia</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a href="services.html" class="back-to-top">&#8592; Back to all capabilities</a>
+    </div>
+  </section>
+
+  <!-- QUALITY & AI ASSURANCE -->
+  <section id="quality-ai-assurance" class="service-section">
+    <div class="service-section-inner">
+      <div class="svc-slide">
+        <div class="svc-slide-head">
+          <h2>Quality and AI Assurance</h2>
+          <p>Drive Business Value by Ensuring Excellence and Delivering Trust</p>
+        </div>
+
+        <div class="svc-tiles r5">
+          <div class="svc-tile"><h4>QE Assessment &amp; Strategy</h4><p>Enterprise-level QE assessment and Center of Excellence strategy.</p></div>
+          <div class="svc-tile"><h4>Intelligent Quality Engineering</h4><p>Agentic AI–led testing life cycle, strategy to execution.</p></div>
+          <div class="svc-tile"><h4>AI Assurance</h4><p>QE for AI Agents and Intelligent Applications.</p></div>
+          <div class="svc-tile"><h4>AI Life Cycle Governance</h4><p>LLM, AI/ML, Agents life cycle operations: setup to maintenance.</p></div>
+          <div class="svc-tile"><h4>DevSecOps</h4><p>AI-Powered DevSecOps: SecOps, CI/CD and observability.</p></div>
+        </div>
+
+        <div class="svc-kd-band">
+          <div class="svc-kd-title">Key Differentiators</div>
+          <div class="svc-kd-cards">
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>KIT</h5><p>Intelligent Testing for Apps and Agents</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>K-Sentinel</h5><p>Pre-built RAG and Workflow Agents</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>AI Governance Agent</h5><p>Evidence-driven Life Cycle Governance</p></div></div>
+          </div>
+          <div class="svc-kd-strip">AI-Powered QE adoption &nbsp;|&nbsp; AI Assurance Enablement &nbsp;|&nbsp; Operationalization of AI Governance</div>
+        </div>
+
+        <div class="svc-bottom">
+          <div class="svc-outcomes">
+            <h4>Business Outcomes</h4>
+            <ul>
+              <li><strong>60%</strong> acceleration in QE</li>
+              <li>Assured business outcomes</li>
+              <li><strong>~30%</strong> reduction in security risk</li>
+            </ul>
+          </div>
+          <div class="svc-tech">
+            <h4>Technologies &amp; Key Partnerships</h4>
+            <div class="svc-tech-row">
+              <span class="svc-chip">Selenium</span>
+              <span class="svc-chip">Karate Labs</span>
+              <span class="svc-chip">Tricentis</span>
+              <span class="svc-chip">Postman</span>
+              <span class="svc-chip">Cypress</span>
+              <span class="svc-chip">Playwright</span>
+              <span class="svc-chip">OpenText</span>
+              <span class="svc-chip">SonarQube</span>
+              <span class="svc-chip">Datadog</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="services.html" class="back-to-top">&#8592; Back to all capabilities</a>
+    </div>
+  </section>
+
+  <!-- AGENTIC AI & AUTOMATION -->
+  <section id="agentic-ai-automation" class="service-section">
+    <div class="service-section-inner">
+      <div class="svc-slide">
+        <div class="svc-slide-head">
+          <h2>Agentic AI and Automation</h2>
+          <p>A hybrid strategy blending Gen AI with AI/ML to attain optimal accuracy</p>
+        </div>
+
+        <div class="svc-tiles cols-3">
+          <div class="svc-tile"><h4>Automation Strategy</h4><p>Current-state assessment and outcome-led automation strategy.</p></div>
+          <div class="svc-tile"><h4>AI Operationalization</h4><p>AI pilots to AI Center of Excellence and fully operationalized AI setup.</p></div>
+          <div class="svc-tile"><h4>Process Intelligence</h4><p>Transform processes to autonomous while assuring trust through controls.</p></div>
+          <div class="svc-tile"><h4>Document AI</h4><p>Document digitalization and end-to-end intelligent document processing.</p></div>
+          <div class="svc-tile"><h4>AI Operations</h4><p>LLM, AI/ML, Agents life cycle operations: setup to maintenance.</p></div>
+          <div class="svc-tile"><h4>AI Managed Services</h4><p>A POD of hyper-specialized full-stack AI specialists, powered by in-house R&amp;D.</p></div>
+        </div>
+
+        <div class="svc-kd-band">
+          <div class="svc-kd-title">Key Differentiators</div>
+          <div class="svc-kd-cards">
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>KODI</h5><p>Document AI and Analytics Framework</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>Pre-built Agents</h5><p>Pre-built RAG and Workflow Agents</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>VIBE Framework</h5><p>AI-Ingrained AIDLC</p></div></div>
+          </div>
+          <div class="svc-kd-strip">45% Cost Efficiency &nbsp;|&nbsp; Co-Innovation through R&amp;D &nbsp;|&nbsp; AI Enablement &nbsp;|&nbsp; AI-Powered Delivery &amp; Governance</div>
+        </div>
+
+        <div class="svc-bottom">
+          <div class="svc-outcomes">
+            <h4>Business Outcomes</h4>
+            <ul>
+              <li><strong>65%</strong> cycle-time reduction</li>
+              <li>Improved accuracy up to <strong>95%</strong></li>
+              <li><strong>~30–55%</strong> operational efficiency</li>
+            </ul>
+          </div>
+          <div class="svc-tech">
+            <h4>Technologies &amp; Key Partnerships</h4>
+            <div class="svc-tech-row">
+              <span class="svc-chip">OpenAI</span>
+              <span class="svc-chip">Google</span>
+              <span class="svc-chip">Microsoft</span>
+              <span class="svc-chip">NVIDIA</span>
+              <span class="svc-chip">AWS</span>
+              <span class="svc-chip">IBM watsonx</span>
+              <span class="svc-chip">Adobe</span>
+              <span class="svc-chip">UiPath</span>
+              <span class="svc-chip">LangGraph</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="services.html" class="back-to-top">&#8592; Back to all capabilities</a>
+    </div>
+  </section>
+
+  <!-- AI-POWERED DATA & ANALYTICS -->
+  <section id="ai-powered-data-analytics" class="service-section">
+    <div class="service-section-inner">
+      <div class="svc-slide">
+        <div class="svc-slide-head">
+          <h2>AI-Powered Data and Analytics</h2>
+          <p>An Agentic approach to engineer data complexities and build analytical models</p>
+        </div>
+
+        <div class="svc-tiles cols-3">
+          <div class="svc-tile"><h4>Data Strategy for AI &amp; Analytics</h4><p>Define a future-ready data &amp; analytics blueprint tied to business outcomes.</p></div>
+          <div class="svc-tile"><h4>Agentic Data Engineering</h4><p>Autonomous pipelines for ingestion, transformation, and observability.</p></div>
+          <div class="svc-tile"><h4>Data Quality &amp; Governance</h4><p>End-to-end data trust: lineage, catalog, policy, masking and access.</p></div>
+          <div class="svc-tile"><h4>AI-Driven Data &amp; MLOps</h4><p>Productionize ML/LLMs with CI/CD, drift detection, and feature stores.</p></div>
+          <div class="svc-tile"><h4>Advanced Analytics</h4><p>Predictive, prescriptive, and causal analytics for high-value decisions.</p></div>
+          <div class="svc-tile"><h4>Generative BI for Everyone</h4><p>Natural-language BI that makes insights accessible across the org.</p></div>
+        </div>
+
+        <div class="svc-kd-band">
+          <div class="svc-kd-title">Key Differentiators</div>
+          <div class="svc-kd-cards">
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>NEOSIS</h5><p>Agentic Data &amp; Analytics Platform</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>Data Engineering Agents</h5><p>Agents for Data Lake &amp; Migration</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>GenBI Agent</h5><p>Powering goal-oriented portfolios</p></div></div>
+          </div>
+          <div class="svc-kd-strip">40% Acceleration &nbsp;|&nbsp; Co-Innovation through R&amp;D &nbsp;|&nbsp; AI Enablement &nbsp;|&nbsp; AI-Powered Delivery &amp; Governance</div>
+        </div>
+
+        <div class="svc-bottom">
+          <div class="svc-outcomes">
+            <h4>Business Outcomes</h4>
+            <ul>
+              <li><strong>3×</strong> faster decision making</li>
+              <li><strong>35%</strong> reduced operational cost</li>
+              <li>Reduced fraud and risk</li>
+            </ul>
+          </div>
+          <div class="svc-tech">
+            <h4>Technologies &amp; Key Partnerships</h4>
+            <div class="svc-tech-row">
+              <span class="svc-chip">Snowflake</span>
+              <span class="svc-chip">Databricks</span>
+              <span class="svc-chip">Apache Spark</span>
+              <span class="svc-chip">dbt</span>
+              <span class="svc-chip">Airflow</span>
+              <span class="svc-chip">Python</span>
+              <span class="svc-chip">AWS</span>
+              <span class="svc-chip">Google BigQuery</span>
+              <span class="svc-chip">Power BI</span>
+              <span class="svc-chip">Tableau</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="services.html" class="back-to-top">&#8592; Back to all capabilities</a>
+    </div>
+  </section>
+
+  <!-- SALESFORCE & AGENTFORCE -->
+  <section id="salesforce-agentforce" class="service-section">
+    <div class="service-section-inner">
+      <div class="svc-slide">
+        <div class="svc-slide-head">
+          <h2>Salesforce &amp; Agentforce</h2>
+          <p>Outcome-Driven and AI-Powered Digital Transformation</p>
+        </div>
+
+        <div class="svc-tiles r5">
+          <div class="svc-tile"><h4>AI-Powered CRM Implementation</h4><p>Progressive adoption strategy contextualizing organizational maturity.</p></div>
+          <div class="svc-tile"><h4>Data Cloud Enablement</h4><p>Shift from static to dynamic, adaptive and conversational experiences.</p></div>
+          <div class="svc-tile"><h4>Industry Cloud Implementations</h4><p>Industry-specific clouds tailored for fast value delivery.</p></div>
+          <div class="svc-tile"><h4>Agentforce &amp; Analytics</h4><p>Agentic process automation and analytics-led growth and optimization.</p></div>
+          <div class="svc-tile"><h4>Next Generation Experiences</h4><p>Deliver context-rich customer experiences through AI and modern CX.</p></div>
+        </div>
+
+        <div class="svc-kd-band">
+          <div class="svc-kd-title">Key Differentiators</div>
+          <div class="svc-kd-cards">
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>Experience Blueprints</h5><p>For New Engagement Models</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>Implementation Playbooks</h5><p>Industry, Platform and AI</p></div></div>
+            <div class="svc-kd-card"><div class="svc-kd-dot"></div><div><h5>VIBE Framework</h5><p>AI-Driven Life Cycle</p></div></div>
+          </div>
+          <div class="svc-kd-strip">45% faster release &nbsp;|&nbsp; 35% Reduced TCO with Agentic Managed Services &nbsp;|&nbsp; Kick-Start to Digital Transformation</div>
+        </div>
+
+        <div class="svc-bottom">
+          <div class="svc-outcomes">
+            <h4>Business Outcomes</h4>
+            <ul>
+              <li><strong>2×</strong> faster lead-to-revenue cycle</li>
+              <li>Elevated customer experience</li>
+              <li>Operational efficiency through STP</li>
+              <li><strong>30+</strong> successful implementations</li>
+            </ul>
+          </div>
+          <div class="svc-tech">
+            <h4>Salesforce Partnership Highlights</h4>
+            <div class="svc-tech-row">
+              <span class="svc-chip">Sales Cloud</span>
+              <span class="svc-chip">Service Cloud</span>
+              <span class="svc-chip">Marketing Cloud</span>
+              <span class="svc-chip">Data Cloud</span>
+              <span class="svc-chip">Agentforce</span>
+              <span class="svc-chip">Tableau CRM</span>
+              <span class="svc-chip">MuleSoft</span>
+              <span class="svc-chip">Industry Clouds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="services.html" class="back-to-top">&#8592; Back to all capabilities</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo-white.png" alt="ePace Technologies" style="height:55px;width:auto;display:block;margin-bottom:18px;" />
+          <p>25+ years placing exceptional IT talent. Your partner for AI solutions, offshore development, and technology staffing.</p>
+          <div class="social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener">in</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener">f</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener">&#120143;</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Capabilities</h4><ul>
+          <li><a href="services.html#it-solutions">IT Consulting &amp; IT Staffing</a></li>
+          <li><a href="services.html#offshore-development">Offshore Development</a></li>
+          <li><a href="services.html#quality-ai-assurance">Quality &amp; AI Assurance</a></li>
+          <li><a href="services.html#agentic-ai-automation">Agentic AI &amp; Automation</a></li>
+          <li><a href="services.html#ai-powered-data-analytics">AI-Powered Data &amp; Analytics</a></li>
+          <li><a href="services.html#salesforce-agentforce">Salesforce &amp; Agentforce</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Company</h4><ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#giving-back">Giving Back</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="tel:9725258919">(972) 525-8919</a></li>
+          <li><a href="mailto:info@epacetech.com">info@epacetech.com</a></li>
+          <li><a href="#">Employee Portal</a></li>
+          <li><a href="#">Referral Program</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ePace Technologies, Inc. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ---- Reveal a service detail section only when its hash is in the URL.
+       Default landing (no hash) shows ONLY the overview. ---- */
+    (function () {
+      const SECTION_IDS = [
+        'it-solutions',
+        'offshore-development',
+        'quality-ai-assurance',
+        'agentic-ai-automation',
+        'ai-powered-data-analytics',
+        'salesforce-agentforce'
+      ];
+      const overview = document.getElementById('services-overview');
+
+      function showFromHash() {
+        const id = (window.location.hash || '').replace('#', '');
+        // Hide all detail sections first
+        SECTION_IDS.forEach(sid => {
+          const el = document.getElementById(sid);
+          if (el) el.classList.remove('is-active');
+        });
+        if (SECTION_IDS.includes(id)) {
+          // Show the requested detail; keep overview visible above it
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.add('is-active');
+            // smooth scroll to the section
+            setTimeout(() => {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 30);
+          }
+        } else {
+          // No hash → only overview visible (sections already hidden)
+          if (overview) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      }
+
+      window.addEventListener('hashchange', showFromHash);
+      document.addEventListener('DOMContentLoaded', showFromHash);
+      // Run immediately too in case DOMContentLoaded already fired
+      showFromHash();
+    })();
+  </script>
+</body>
+</html>

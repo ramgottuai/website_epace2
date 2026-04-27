@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Your Website Design — ePace Technologies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1e293b;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       PAGE HEADER
+    ============================================================ */
+    .page-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e8edf2;
+      padding: 20px 0;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-logo img {
+      height: 36px;
+      width: auto;
+    }
+
+    .header-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #f1f5f9;
+      border-radius: 100px;
+      padding: 6px 14px;
+    }
+
+    /* ============================================================
+       HERO / INTRO
+    ============================================================ */
+    .intro {
+      background: linear-gradient(160deg, #f8faff 0%, #ffffff 60%);
+      padding: 80px 32px 56px;
+      text-align: center;
+    }
+
+    .intro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .intro-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .intro h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .intro h1 span {
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .intro-subtitle {
+      font-size: 1.05rem;
+      color: #64748b;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       CARDS SECTION
+    ============================================================ */
+    .cards-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 8px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ============================================================
+       DESIGN CARD
+    ============================================================ */
+    .design-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .design-card:hover {
+      border-color: var(--card-accent);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      transform: translateY(-6px);
+    }
+
+    .design-card.selected {
+      border-color: var(--card-accent);
+      box-shadow: 0 0 0 4px rgba(var(--card-accent-rgb), 0.12),
+                  0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    /* Card top band */
+    .card-band {
+      height: 6px;
+      background: var(--card-gradient);
+    }
+
+    /* Card inner padding */
+    .card-body {
+      padding: 28px 28px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Badge + heading row */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card-badge {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 14px;
+      background: var(--card-badge-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px var(--card-badge-shadow);
+    }
+
+    .card-title-group { flex: 1; }
+
+    .card-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .card-tagline {
+      font-size: 0.82rem;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    /* Color swatches */
+    .swatches {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.2s;
+      cursor: default;
+      position: relative;
+    }
+
+    .swatch:hover {
+      transform: scale(1.2);
+      z-index: 1;
+    }
+
+    .swatch-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .swatch:hover .swatch-tooltip { opacity: 1; }
+
+    /* Feature list */
+    .feature-list {
+      list-style: none;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: #475569;
+      line-height: 1.55;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .feature-list li:last-child { border-bottom: none; }
+
+    .feature-check {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      background: var(--card-check-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .feature-check svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    /* Card actions */
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 28px 28px;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 2px solid transparent;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: var(--card-accent);
+      color: #ffffff;
+      border-color: var(--card-accent);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--card-badge-shadow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--card-accent);
+      border-color: var(--card-accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--card-accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Popular badge */
+    .popular-ribbon {
+      position: absolute;
+      top: 18px;
+      right: -32px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 40px;
+      transform: rotate(45deg);
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       CARD THEME VARIABLES — Design A
+    ============================================================ */
+    .card-a {
+      --card-accent: #1a56db;
+      --card-accent-rgb: 26, 86, 219;
+      --card-gradient: linear-gradient(90deg, #0b1f3a, #1a56db, #0891b2);
+      --card-badge-bg: #1a56db;
+      --card-badge-shadow: rgba(26, 86, 219, 0.35);
+      --card-check-bg: #dbeafe;
+    }
+
+    .card-a .feature-check svg path { stroke: #1a56db; }
+
+    /* ============================================================
+       CARD THEME VARIABLES — Design B
+    ============================================================ */
+    .card-b {
+      --card-accent: #4f46e5;
+      --card-accent-rgb: 79, 70, 229;
+      --card-gradient: linear-gradient(90deg, #4f46e5, #7c3aed, #10b981);
+      --card-badge-bg: #4f46e5;
+      --card-badge-shadow: rgba(79, 70, 229, 0.35);
+      --card-check-bg: #ede9fe;
+    }
+
+    .card-b .feature-check svg path { stroke: #4f46e5; }
+
+    /* ============================================================
+       CARD THEME VARIABLES — Design C
+    ============================================================ */
+    .card-c {
+      --card-accent: #b8860b;
+      --card-accent-rgb: 184, 134, 11;
+      --card-gradient: linear-gradient(90deg, #1a1a2e, #0f3460, #e2a32a);
+      --card-badge-bg: #e2a32a;
+      --card-badge-shadow: rgba(226, 163, 42, 0.4);
+      --card-check-bg: #fef9c3;
+    }
+
+    .card-c .feature-check svg path { stroke: #b8860b; }
+    .card-c .btn-primary { background: #e2a32a; border-color: #e2a32a; color: #1a1a2e; }
+    .card-c .btn-outline { color: #b8860b; border-color: #b8860b; }
+    .card-c .btn-outline:hover { background: #e2a32a; color: #1a1a2e; }
+
+    /* ============================================================
+       CONFIRMATION STATE
+    ============================================================ */
+    .confirmation-toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 480px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .confirmation-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       FOOTER NOTE
+    ============================================================ */
+    .footer-note {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+      text-align: center;
+    }
+
+    .note-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .note-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .note-text h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .note-text p {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       PAGE FOOTER
+    ============================================================ */
+    .page-footer {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 28px 32px;
+      text-align: center;
+    }
+
+    .page-footer p {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 700px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-section { padding: 0 16px 60px; }
+      .intro { padding: 60px 16px 40px; }
+      .header-inner { padding: 0 16px; }
+      .footer-note { padding: 0 16px 60px; }
+      .note-card { flex-direction: column; text-align: center; }
+      .confirmation-toast { white-space: normal; font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PAGE HEADER
+  ============================================================ -->
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <img src="images/logo.png" alt="ePace Technologies" />
+      </div>
+      <span class="header-label">Design Selection</span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       INTRO
+  ============================================================ -->
+  <section class="intro">
+    <div class="intro-eyebrow">
+      <span class="intro-eyebrow-dot"></span>
+      Website Redesign — Internal Preview
+    </div>
+    <h1>Choose Your Website<br /><span>Design</span></h1>
+    <p class="intro-subtitle">Preview both options below and pick your favorite. Each design has a distinct look, feel, and personality.</p>
+  </section>
+
+  <!-- ============================================================
+       DESIGN CARDS
+  ============================================================ -->
+  <section class="cards-section">
+    <div class="cards-grid">
+
+      <!-- ======= CARD A: Deep Blue Professional ======= -->
+      <div class="design-card card-a" id="card-a">
+        <div class="card-band"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-badge">A</div>
+            <div class="card-title-group">
+              <div class="card-name">Deep Blue Professional</div>
+              <div class="card-tagline">Corporate authority meets modern clarity</div>
+            </div>
+          </div>
+
+          <div class="swatches">
+            <div class="swatch" style="background:#0b1f3a;">
+              <span class="swatch-tooltip">#0b1f3a</span>
+            </div>
+            <div class="swatch" style="background:#1a56db;">
+              <span class="swatch-tooltip">#1a56db</span>
+            </div>
+            <div class="swatch" style="background:#0891b2;">
+              <span class="swatch-tooltip">#0891b2</span>
+            </div>
+            <div class="swatch" style="background:#f59e0b;">
+              <span class="swatch-tooltip">#f59e0b</span>
+            </div>
+          </div>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Dark navy hero with gradient depth and animated elements
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Amber accent CTA buttons for strong visual contrast
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Professional Inter typeface throughout — clean &amp; readable
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Alternating light/dark sections with glassmorphism cards
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Best for: enterprise-facing, government, financial services
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <a href="design-a.html" target="_blank" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Preview Design A
+          </a>
+          <button class="btn btn-outline" onclick="chooseDesign('A')">
+            Choose This Design
+          </button>
+        </div>
+      </div>
+
+      <!-- ======= CARD B: Light & Modern ======= -->
+      <div class="design-card card-b" id="card-b" style="position:relative; overflow:hidden;">
+        <div class="popular-ribbon">Popular</div>
+        <div class="card-band"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div class="card-badge">B</div>
+            <div class="card-title-group">
+              <div class="card-name">Light &amp; Modern</div>
+              <div class="card-tagline">Fresh, vibrant, and approachable</div>
+            </div>
+          </div>
+
+          <div class="swatches">
+            <div class="swatch" style="background:#4f46e5;">
+              <span class="swatch-tooltip">#4f46e5</span>
+            </div>
+            <div class="swatch" style="background:#7c3aed;">
+              <span class="swatch-tooltip">#7c3aed</span>
+            </div>
+            <div class="swatch" style="background:#10b981;">
+              <span class="swatch-tooltip">#10b981</span>
+            </div>
+            <div class="swatch" style="background:#334155;">
+              <span class="swatch-tooltip">#334155</span>
+            </div>
+          </div>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              White background with bold indigo-violet gradient accents
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Emerald green success &amp; trust indicators throughout
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Soft card shadows and smooth hover micro-interactions
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              High readability for all audiences — accessibility-focused
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Best for: tech companies, startups, broad B2B appeal
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <a href="design-b.html" target="_blank" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Preview Design B
+          </a>
+          <button class="btn btn-outline" onclick="chooseDesign('B')">
+            Choose This Design
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER NOTE
+  ============================================================ -->
+  <div class="footer-note">
+    <div class="note-card">
+      <div class="note-icon">&#128221;</div>
+      <div class="note-text">
+        <h3>How the selection works</h3>
+        <p>Once you choose a design, we'll apply it to all pages of your website — including Home, About, Services, Careers, and Contact. Your selection is just a starting point; colors, fonts, and content can all be further customized.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE FOOTER
+  ============================================================ -->
+  <footer class="page-footer">
+    <p>&copy; 2024 ePace Technologies, Inc. &mdash; Internal Design Preview &mdash; Not for external distribution.</p>
+  </footer>
+
+  <!-- ============================================================
+       TOAST NOTIFICATION
+  ============================================================ -->
+  <div class="confirmation-toast" id="toast">
+    <div class="toast-icon">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M2 7l3.5 3.5L12 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span id="toast-message">Design selected!</span>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    function chooseDesign(designLetter) {
+      // Remove selected state from all cards
+      document.querySelectorAll('.design-card').forEach(function(card) {
+        card.classList.remove('selected');
+      });
+
+      // Add selected state to the chosen card
+      var cardEl = document.getElementById('card-' + designLetter.toLowerCase());
+      if (cardEl) {
+        cardEl.classList.add('selected');
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // Show toast notification
+      var designNames = {
+        'A': 'Design A — Deep Blue Professional',
+        'B': 'Design B — Light & Modern',
+        'C': 'Design C — Premium Dark Elegant'
+      };
+
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = 'Great choice! ' + (designNames[designLetter] || 'Design ' + designLetter) + ' selected. The team will apply this to your full website.';
+
+      toast.classList.add('show');
+
+      // Auto-dismiss after 5 seconds
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>

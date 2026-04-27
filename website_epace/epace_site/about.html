@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – ePace Technologies, Inc.</title>
+  <meta name="description" content="Learn about ePace Technologies — 25+ years of placing exceptional IT talent. Discover our core values and commitment to community giving." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2300c8e0'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='14'>eP</text></svg>" />
+  <style>
+    /* ---- PAGE-SPECIFIC TIGHTENING ---- */
+    .about-section { padding: 70px 0; }
+    .section-padded { padding: 70px 0; }
+
+    /* Who We Are — 2-col layout with stats box */
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .who-visual {
+      position: relative;
+    }
+    .who-stats-box {
+      background: var(--navy);
+      border-radius: var(--radius-xl);
+      padding: 40px 36px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .who-stats-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 400px 300px at 80% 20%, rgba(26,86,219,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .who-stats-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .who-stats-box-inner { position: relative; z-index: 2; }
+    .who-stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .who-stat-item {
+      border-left: 3px solid var(--blue);
+      padding-left: 20px;
+    }
+    .who-stat-item .num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #60a5fa, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .who-stat-item .lbl {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .who-stat-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    .who-badge {
+      margin-top: 20px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.3);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .who-badge-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .who-badge-text strong {
+      display: block;
+      color: var(--amber);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .who-badge-text span {
+      color: rgba(255,255,255,0.55);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    /* Check items */
+    .about-checks { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .check-item { display: flex; align-items: flex-start; gap: 12px; }
+    .check-icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .check-item p { font-size: 14.5px; color: var(--gray-600); line-height: 1.55; margin: 0; }
+
+    /* Section label (shared) */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-light); color: var(--blue-dark);
+      border: 1px solid rgba(26,86,219,0.2);
+      padding: 5px 16px; border-radius: 50px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+
+    /* Core values tighter */
+    .core-values-section { padding: 70px 0; background: var(--gray-50); }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      transition: var(--t);
+    }
+    .service-card:hover {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+    .service-icon-wrap {
+      width: 50px; height: 50px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 18px;
+    }
+    .svc-teal  { background: #e0f2fe; }
+    .svc-purple{ background: #ede9fe; }
+    .svc-blue  { background: #dbeafe; }
+    .svc-amber { background: #fef3c7; }
+    .svc-green { background: #d1fae5; }
+    .svc-rose  { background: #ffe4e6; }
+    .service-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 10px; }
+    .service-card p  { font-size: 13.5px; color: var(--gray-500); line-height: 1.65; margin: 0; }
+
+    /* Giving Back */
+    .giving-back-section {
+      padding: 70px 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .giving-back-section .gb-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 800px 500px at 50% 50%, rgba(26,86,219,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .giving-back-section .gb-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    .gb-content { position: relative; z-index: 2; }
+    .gb-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,86,219,0.15); border: 1px solid rgba(26,86,219,0.3);
+      color: #60a5fa; padding: 5px 16px; border-radius: 50px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .gb-stats-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 22px;
+      margin-bottom: 40px;
+    }
+    .gb-stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-xl);
+      padding: 36px 28px;
+      text-align: center;
+      transition: var(--t);
+    }
+    .gb-stat-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+    .gb-stat-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .gb-stat-card .big-num {
+      font-size: 2.6rem; font-weight: 900;
+      background: linear-gradient(135deg, #60a5fa, #93c5fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1; margin-bottom: 8px;
+    }
+    .gb-stat-card .stat-title { font-size: 14px; color: #fff; font-weight: 700; margin-bottom: 6px; }
+    .gb-stat-card .stat-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .gb-details-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .gb-detail-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      transition: var(--t);
+    }
+    .gb-detail-card:hover { background: rgba(255,255,255,0.08); }
+    .gb-detail-card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .gb-detail-card h3 { color: #fff; font-size: 1rem; margin-bottom: 8px; }
+    .gb-detail-card p { color: rgba(255,255,255,0.55); font-size: 13.5px; line-height: 1.7; margin: 0; }
+
+    /* Stats bar */
+    .stats-bar { background: var(--blue); padding: 0; }
+    .stats-inner { display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat-item {
+      padding: 32px 24px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item h3 { font-size: 2rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .stat-item p  { font-size: 12px; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin: 0; }
+
+    /* CTA */
+    .cta-section { padding: 80px 0; background: var(--grad-hero); position: relative; overflow: hidden; }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 800px 500px at 60% 50%, rgba(26,86,219,0.3) 0%, transparent 70%);
+    }
+    .cta-inner { position: relative; z-index: 2; text-align: center; max-width: 680px; margin: 0 auto; }
+    .cta-inner h2 { font-size: 2.4rem; color: #fff; margin-bottom: 16px; }
+    .cta-inner p  { color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-bottom: 32px; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* Page header */
+    .page-header {
+      background: linear-gradient(135deg, #0b1f3a 0%, #1a3a6b 55%, #1a56db 100%);
+      padding: 64px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 700px 400px at 70% 50%, rgba(26,86,219,0.25) 0%, transparent 65%);
+    }
+    .page-header::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .page-header-inner { position: relative; z-index: 2; text-align: center; }
+    .page-header-inner h1 { font-size: 2.8rem; color: #fff; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .page-header-inner p  { color: rgba(255,255,255,0.7); font-size: 1.05rem; max-width: 560px; margin: 0 auto 18px; line-height: 1.7; }
+    .breadcrumb { color: rgba(255,255,255,0.45); font-size: 13px; }
+    .breadcrumb a { color: rgba(255,255,255,0.65); }
+    .breadcrumb a:hover { color: #fff; }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .who-grid { grid-template-columns: 1fr; gap: 36px; }
+      .who-stats-box { max-width: 480px; margin: 0 auto; }
+      .gb-stats-grid { grid-template-columns: 1fr; }
+      .gb-details-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .page-header-inner h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span>&#128222; <a href="tel:9725258919">(972) 525-8919</a></span>
+        <span>&#9993; <a href="mailto:info@epacetech.com">info@epacetech.com</a></span>
+        <span>&#128205; Irving, TX 75038</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="ePace Technologies" style="height:60px;width:auto;display:block;" /></a>
+        <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li class="has-dropdown">
+            <a href="services.html">Capabilities ▾</a>
+            <ul class="dropdown">
+              <li><a href="services.html#it-solutions">IT Consulting & IT Staffing</a></li>
+              <li><a href="services.html#offshore-development">Offshore Development</a></li>
+              <li><a href="services.html#quality-ai-assurance">Quality &amp; AI Assurance</a></li>
+              <li><a href="services.html#agentic-ai-automation">Agentic AI &amp; Automation</a></li>
+              <li><a href="services.html#ai-powered-data-analytics">AI-Powered Data &amp; Analytics</a></li>
+              <li><a href="services.html#salesforce-agentforce">Salesforce &amp; Agentforce</a></li>
+            </ul>
+          </li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="#">Employee &#9662;</a>
+              <ul class="dropdown">
+                <li><a href="#">Notices</a></li>
+                <li><a href="#">Referral Program</a></li>
+                <li><a href="#">Forms &amp; Documents</a></li>
+              </ul>
+            </li>
+            <li><a href="contact.html" class="btn btn-primary" style="padding:9px 20px;font-size:13px;">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container page-header-inner">
+      <h1>About ePace Technologies</h1>
+      <p>Engineering Partner for your Digital Future — United by technology, driven by people</p>
+    </div>
+  </div>
+
+  <!-- CORE VALUES -->
+  <section class="core-values-section">
+    <div class="container">
+      <div class="section-title" style="margin-bottom:44px;">
+        <div class="section-label">Our Foundation</div>
+        <h2>Core Values That Drive Everything</h2>
+        <p>These six principles guide every interaction — from how we engage with clients to how we care for our candidates and team members.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon-wrap svc-teal">&#129309;</div>
+          <h3>People First</h3>
+          <p>Every decision begins with a simple question: what is best for the people involved? Our clients, candidates, and team members are always the priority above all else.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap svc-purple">&#11088;</div>
+          <h3>Excellence</h3>
+          <p>We hold ourselves to the highest standard in everything we do — from candidate vetting to client communication. Good enough is never enough at ePace.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap svc-blue">&#128274;</div>
+          <h3>Integrity</h3>
+          <p>We say what we mean and do what we say. Honest, transparent communication builds the trust that has sustained our client and candidate relationships for over 25 years.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap svc-amber">&#128161;</div>
+          <h3>Innovation</h3>
+          <p>Technology never stands still, and neither do we. We continuously adopt new tools — including AI-powered matching and analytics — to serve our clients better.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap svc-green">&#127807;</div>
+          <h3>Community</h3>
+          <p>We believe in giving back. Through scholarships, mentorship, and volunteering, ePace invests in the communities that have supported our growth for a quarter century.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon-wrap svc-rose">&#127758;</div>
+          <h3>Partnership</h3>
+          <p>We don't think of ourselves as vendors — we're partners. Our success is measured entirely by the success of the organizations and individuals we serve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING BACK -->
+  <section id="giving-back" class="giving-back-section">
+    <div class="gb-glow"></div>
+    <div class="gb-grid"></div>
+    <div class="container gb-content">
+
+      <div class="section-title" style="margin-bottom:48px;">
+        <div class="gb-label">Community Impact</div>
+        <h2 class="light">Giving Back to the<br/>Communities We Serve</h2>
+        <p class="light">ePace Technologies believes in investing in the next generation of technology professionals and supporting the communities that have supported us for over 25 years.</p>
+      </div>
+
+      <!-- CSR Stats -->
+      <div class="gb-stats-grid">
+        <div class="gb-stat-card">
+          <div class="icon">&#127891;</div>
+          <div class="big-num">50+</div>
+          <div class="stat-title">Scholarships Awarded</div>
+          <p class="stat-desc">Annual scholarships for technology students at partner universities across Texas and India.</p>
+        </div>
+        <div class="gb-stat-card">
+          <div class="icon">&#128588;</div>
+          <div class="big-num">1,000+</div>
+          <div class="stat-title">Volunteer Hours</div>
+          <p class="stat-desc">Our team volunteers annually at food banks, coding bootcamps, and career development programs.</p>
+        </div>
+        <div class="gb-stat-card">
+          <div class="icon">&#127758;</div>
+          <div class="big-num">20+</div>
+          <div class="stat-title">Non-Profit Partners</div>
+          <p class="stat-desc">Active partnerships with technology non-profits, workforce development organizations, and STEM charities.</p>
+        </div>
+      </div>
+
+      <!-- Detail cards -->
+      <div class="gb-details-grid">
+        <div class="gb-detail-card">
+          <div class="icon">&#127891;</div>
+          <h3>ePace Scholarship Program</h3>
+          <p>We award annual scholarships to outstanding students pursuing degrees in Computer Science, Information Technology, and Engineering at universities across Texas and in Hyderabad and Vijayawada, India.</p>
+        </div>
+        <div class="gb-detail-card">
+          <div class="icon">&#128187;</div>
+          <h3>STEM Mentorship &amp; Bootcamps</h3>
+          <p>Our engineers and recruiters volunteer as mentors at coding bootcamps and career fairs, helping aspiring technologists navigate their first steps into the industry with confidence.</p>
+        </div>
+        <div class="gb-detail-card">
+          <div class="icon">&#129309;</div>
+          <h3>Workforce Development Partnerships</h3>
+          <p>We partner with workforce development non-profits to provide resume workshops, mock interviews, and job placement assistance to underserved communities in the Dallas–Fort Worth area.</p>
+        </div>
+        <div class="gb-detail-card">
+          <div class="icon">&#127807;</div>
+          <h3>Sustainability Commitment</h3>
+          <p>ePace is committed to reducing its environmental footprint through remote-friendly work policies, digital-first processes, and supporting green technology initiatives in the communities we operate in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-label" style="justify-content:center;margin-bottom:20px;">Work With Us</div>
+        <h2>Ready to Partner with<br/>ePace Technologies?</h2>
+        <p>Whether you're an employer looking for exceptional technology talent or a professional seeking your next opportunity, we'd love to hear from you.</p>
+        <div class="cta-btns">
+          <a href="contact.html" class="btn btn-primary">Contact Our Team</a>
+          <a href="careers.html" class="btn btn-ghost">View Open Positions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo-white.png" alt="ePace Technologies" style="height:55px;width:auto;display:block;margin-bottom:18px;" />
+          <p>25+ years placing exceptional IT talent. Your partner for AI solutions, offshore development, and technology staffing.</p>
+          <div class="social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener">in</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener">f</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener">&#120143;</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Capabilities</h4><ul>
+          <li><a href="services.html#it-solutions">IT Consulting &amp; IT Staffing</a></li>
+          <li><a href="services.html#offshore-development">Offshore Development</a></li>
+          <li><a href="services.html#quality-ai-assurance">Quality &amp; AI Assurance</a></li>
+          <li><a href="services.html#agentic-ai-automation">Agentic AI &amp; Automation</a></li>
+          <li><a href="services.html#ai-powered-data-analytics">AI-Powered Data &amp; Analytics</a></li>
+          <li><a href="services.html#salesforce-agentforce">Salesforce &amp; Agentforce</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Company</h4><ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#giving-back">Giving Back</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="tel:9725258919">(972) 525-8919</a></li>
+          <li><a href="mailto:info@epacetech.com">info@epacetech.com</a></li>
+          <li><a href="#">Employee Portal</a></li>
+          <li><a href="#">Referral Program</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 ePace Technologies, Inc. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

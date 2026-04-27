@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Testimonials – ePace Technologies, Inc.</title>
+  <meta name="description" content="Read what clients and candidates say about ePace Technologies — 98% satisfaction, 4.9/5 stars, and 2,000+ successful placements across IT staffing, AI solutions, and offshore development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2300c8e0'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='14'>eP</text></svg>" />
+  <style>
+
+    /* =====================================================
+       TESTIMONIALS PAGE — PREMIUM STYLES
+       ===================================================== */
+
+    /* --- HERO / PAGE BANNER -------------------------------- */
+    .testi-hero {
+      background: linear-gradient(135deg, #0b1f3a 0%, #122048 35%, #1a3a6b 65%, #1a56db 100%);
+      padding: 88px 0 80px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .testi-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 700px 500px at 70% 40%, rgba(26,86,219,0.3) 0%, transparent 65%),
+        radial-gradient(ellipse 400px 300px at 20% 70%, rgba(8,145,178,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .testi-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 55px 55px;
+      pointer-events: none;
+    }
+    .testi-hero-inner {
+      position: relative; z-index: 2;
+    }
+    .testi-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; padding: 6px 18px; border-radius: 50px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .testi-hero-badge .dot {
+      width: 7px; height: 7px; background: #4ade80; border-radius: 50%;
+      animation: heroBlink 2s infinite;
+    }
+    @keyframes heroBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .testi-hero h1 {
+      font-size: 3.2rem; font-weight: 800;
+      color: #fff; margin-bottom: 18px;
+      letter-spacing: -0.8px; line-height: 1.15;
+    }
+    .testi-hero h1 span { color: #60a5fa; }
+    .testi-hero p {
+      color: rgba(255,255,255,0.68); font-size: 1.1rem;
+      max-width: 560px; margin: 0 auto 28px; line-height: 1.75;
+    }
+    .testi-hero .breadcrumb {
+      color: rgba(255,255,255,0.4); font-size: 13px;
+    }
+    .testi-hero .breadcrumb a { color: rgba(255,255,255,0.6); }
+    .testi-hero .breadcrumb a:hover { color: #fff; }
+    .testi-hero .breadcrumb span { margin: 0 8px; }
+
+    /* Hero star strip */
+    .testi-hero-stars {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; margin-bottom: 14px;
+    }
+    .testi-hero-stars .star { color: #f59e0b; font-size: 1.4rem; }
+    .testi-hero-stars .rating-text {
+      color: rgba(255,255,255,0.7); font-size: 14px; font-weight: 600;
+      margin-left: 8px;
+    }
+
+    /* --- STATS BAR ----------------------------------------- */
+    .testi-stats-bar {
+      background: #0b1f3a;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .testi-stats-inner {
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .testi-stat {
+      padding: 36px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.25s;
+    }
+    .testi-stat:last-child { border-right: none; }
+    .testi-stat:hover { background: rgba(255,255,255,0.03); }
+    .testi-stat .big {
+      font-size: 2.8rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, #60a5fa, #93c5fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 8px;
+    }
+    .testi-stat .stars-sm {
+      color: #f59e0b; font-size: 14px; letter-spacing: 2px;
+      margin-bottom: 6px; display: block;
+    }
+    .testi-stat .label {
+      font-size: 11.5px; color: rgba(255,255,255,0.45);
+      text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+    }
+
+    /* --- SECTION DIVIDER ----------------------------------- */
+    .section-divider {
+      display: flex; align-items: center; gap: 24px;
+      margin: 0 0 56px;
+    }
+    .section-divider .divider-line {
+      flex: 1; height: 1px; background: var(--gray-200);
+    }
+    .section-divider .divider-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-light); color: var(--blue-dark);
+      border: 1px solid rgba(26,86,219,0.2);
+      padding: 6px 18px; border-radius: 50px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .section-divider.dark .divider-line {
+      background: rgba(255,255,255,0.1);
+    }
+    .section-divider.dark .divider-label {
+      background: rgba(26,86,219,0.18); color: #60a5fa;
+      border-color: rgba(26,86,219,0.35);
+    }
+
+    /* --- SECTION HEADING ----------------------------------- */
+    .testi-section-head {
+      text-align: center; margin-bottom: 56px;
+    }
+    .testi-section-head h2 {
+      font-size: 2.2rem; color: var(--navy); margin-bottom: 12px; letter-spacing: -0.4px;
+    }
+    .testi-section-head h2.light { color: #fff; }
+    .testi-section-head p {
+      color: var(--gray-500); font-size: 1.05rem;
+      max-width: 560px; margin: 0 auto; line-height: 1.75;
+    }
+    .testi-section-head p.light { color: rgba(255,255,255,0.6); }
+
+    /* --- TESTIMONIAL CARDS — CLIENT ----------------------- */
+    .client-testi-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+    .testi-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .testi-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px 30px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .testi-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(26,86,219,0.12);
+      border-color: rgba(26,86,219,0.25);
+    }
+    .testi-card.featured {
+      background: linear-gradient(160deg, #f0f7ff 0%, #fff 60%);
+      border-color: rgba(26,86,219,0.18);
+    }
+    .big-quote {
+      font-family: Georgia, serif;
+      font-size: 5rem; line-height: 0.7;
+      color: var(--blue);
+      opacity: 0.18;
+      position: absolute;
+      top: 24px; left: 28px;
+      font-weight: 900;
+      pointer-events: none;
+      user-select: none;
+    }
+    .testi-stars {
+      display: flex; gap: 3px; margin-bottom: 16px;
+    }
+    .testi-stars .s { color: #f59e0b; font-size: 16px; }
+    .testi-quote {
+      font-size: 15px; line-height: 1.75;
+      color: var(--gray-700);
+      flex: 1;
+      margin-bottom: 28px;
+      font-style: italic;
+      position: relative; z-index: 1;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 14px;
+      border-top: 1px solid var(--gray-100);
+      padding-top: 22px;
+    }
+    .testi-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, #1a56db, #1a3a6b);
+      color: #fff; font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(26,86,219,0.25);
+      letter-spacing: 0.5px;
+    }
+    .testi-author-info strong {
+      display: block; font-size: 14.5px;
+      color: var(--navy); font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .testi-author-info span {
+      font-size: 12.5px; color: var(--gray-400); font-weight: 500;
+    }
+    .testi-card .company-tag {
+      position: absolute; top: 20px; right: 20px;
+      background: var(--blue-light); color: var(--blue-dark);
+      font-size: 11px; font-weight: 700; padding: 3px 10px;
+      border-radius: 50px; letter-spacing: 0.3px;
+    }
+
+    /* --- TESTIMONIALS — CANDIDATE (dark bg) ---------------- */
+    .candidate-testi-section {
+      padding: 80px 0;
+      background: #f8fafd;
+      position: relative;
+    }
+    .candidate-testi-section::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #1a56db, #0891b2, #1a56db);
+    }
+    .testi-card-dark {
+      background: var(--navy);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px 30px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    }
+    .testi-card-dark:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+      border-color: rgba(96,165,250,0.2);
+    }
+    .testi-card-dark .big-quote { color: #60a5fa; }
+    .testi-card-dark .testi-quote { color: rgba(255,255,255,0.78); }
+    .testi-card-dark .testi-author { border-top-color: rgba(255,255,255,0.08); }
+    .testi-card-dark .testi-author-info strong { color: #fff; }
+    .testi-card-dark .testi-author-info span { color: rgba(255,255,255,0.45); }
+    .placed-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.25);
+      color: #4ade80; font-size: 11px; font-weight: 700; padding: 3px 10px;
+      border-radius: 50px; position: absolute; top: 20px; right: 20px;
+      letter-spacing: 0.3px;
+    }
+    .placed-badge .dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; }
+
+    /* --- MARQUEE / CLIENTS STRIP --------------------------- */
+    .clients-strip {
+      padding: 50px 0;
+      background: var(--navy);
+      overflow: hidden;
+      position: relative;
+    }
+    .clients-strip::before, .clients-strip::after {
+      content: '';
+      position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2;
+      pointer-events: none;
+    }
+    .clients-strip::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--navy) 0%, transparent 100%);
+    }
+    .clients-strip::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--navy) 0%, transparent 100%);
+    }
+    .clients-strip-label {
+      text-align: center; margin-bottom: 30px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+    }
+    .marquee-wrapper { overflow: hidden; position: relative; }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marqueeScroll 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 40px;
+      min-width: 180px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .marquee-item:last-child { border-right: none; }
+    .marquee-item span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px; font-weight: 700;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: -0.3px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .marquee-item:hover span { color: rgba(255,255,255,0.7); }
+
+    /* --- CTA SECTION --------------------------------------- */
+    .testi-cta {
+      padding: 88px 0;
+      background: linear-gradient(135deg, #0b1f3a 0%, #1a3a6b 55%, #1a56db 100%);
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .testi-cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 800px 500px at 60% 50%, rgba(26,86,219,0.3) 0%, transparent 70%);
+    }
+    .testi-cta::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .testi-cta-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+    .testi-cta-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85); padding: 5px 16px; border-radius: 50px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 24px;
+    }
+    .testi-cta-inner h2 {
+      font-size: 2.6rem; color: #fff; margin-bottom: 16px;
+      letter-spacing: -0.5px; line-height: 1.2;
+    }
+    .testi-cta-inner p {
+      color: rgba(255,255,255,0.68); font-size: 1.05rem;
+      margin-bottom: 36px; line-height: 1.75;
+    }
+    .testi-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* --- RESPONSIVE ---------------------------------------- */
+    @media (max-width: 1000px) {
+      .testi-cards-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 900px) {
+      .testi-stats-inner { grid-template-columns: repeat(2,1fr); }
+      .testi-stat:nth-child(2) { border-right: none; }
+      .testi-hero h1 { font-size: 2.4rem; }
+    }
+    @media (max-width: 650px) {
+      .testi-cards-grid { grid-template-columns: 1fr; }
+      .testi-stats-inner { grid-template-columns: 1fr 1fr; }
+      .testi-hero h1 { font-size: 2rem; }
+      .testi-cta-inner h2 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span>&#128222; <a href="tel:9725258919">(972) 525-8919</a></span>
+        <span>&#9993; <a href="mailto:info@epacetech.com">info@epacetech.com</a></span>
+        <span>&#128205; Irving, TX 75038</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="ePace Technologies" style="height:60px;width:auto;display:block;" /></a>
+        <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="has-dropdown">
+            <a href="services.html">Capabilities ▾</a>
+            <ul class="dropdown">
+              <li><a href="services.html#it-solutions">IT Consulting & IT Staffing</a></li>
+              <li><a href="services.html#offshore-development">Offshore Development</a></li>
+              <li><a href="services.html#quality-ai-assurance">Quality &amp; AI Assurance</a></li>
+              <li><a href="services.html#agentic-ai-automation">Agentic AI &amp; Automation</a></li>
+              <li><a href="services.html#ai-powered-data-analytics">AI-Powered Data &amp; Analytics</a></li>
+              <li><a href="services.html#salesforce-agentforce">Salesforce &amp; Agentforce</a></li>
+            </ul>
+          </li>
+            <li><a href="testimonials.html" class="active">Testimonials</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="#">Employee &#9662;</a>
+              <ul class="dropdown">
+                <li><a href="#">Notices</a></li>
+                <li><a href="#">Referral Program</a></li>
+                <li><a href="#">Forms &amp; Documents</a></li>
+              </ul>
+            </li>
+            <li><a href="contact.html" class="btn btn-primary" style="padding:9px 20px;font-size:13px;">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================
+       HERO BANNER
+       =================================================== -->
+  <div class="testi-hero">
+    <div class="container testi-hero-inner">
+      <div class="testi-hero-badge">
+        <span class="dot"></span>
+        Verified Client Reviews
+      </div>
+      <div class="testi-hero-stars">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="rating-text">4.9 out of 5 — across 100+ clients</span>
+      </div>
+      <h1>What Our Clients &amp; <span>Candidates</span> Say</h1>
+      <p>Real stories from the technology leaders and professionals who trust ePace to deliver — every time.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>&#8250;</span> Testimonials</div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       STATS BAR
+       =================================================== -->
+  <div class="testi-stats-bar">
+    <div class="container">
+      <div class="testi-stats-inner">
+        <div class="testi-stat">
+          <div class="big">4.9<span style="font-size:1.6rem;opacity:0.6;">/5</span></div>
+          <span class="stars-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <div class="label">Average Rating</div>
+        </div>
+        <div class="testi-stat">
+          <div class="big">98%</div>
+          <div class="label">Client Satisfaction</div>
+        </div>
+        <div class="testi-stat">
+          <div class="big">100+</div>
+          <div class="label">Active Clients</div>
+        </div>
+        <div class="testi-stat">
+          <div class="big">2,000+</div>
+          <div class="label">Placements Made</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       CLIENT TESTIMONIALS
+       =================================================== -->
+  <section class="client-testi-section">
+    <div class="container">
+
+      <div class="testi-section-head">
+        <div class="section-divider" style="margin-bottom:0;">
+          <div class="divider-line"></div>
+          <div class="divider-label">Client Reviews</div>
+          <div class="divider-line"></div>
+        </div>
+        <h2 style="font-size:2.2rem;color:var(--navy);margin:28px 0 12px;letter-spacing:-0.4px;">From Our Clients</h2>
+        <p style="color:var(--gray-500);max-width:560px;margin:0 auto;font-size:1.05rem;line-height:1.75;">Hear directly from the technology leaders and hiring managers who partner with ePace to build extraordinary teams.</p>
+      </div>
+
+      <div class="testi-cards-grid" style="margin-top:52px;">
+
+        <!-- Card 1 -->
+        <div class="testi-card featured">
+          <span class="company-tag">Dell Technologies</span>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"The AI talent placement ePace delivered was exceptional — every candidate presented had genuine, hands-on experience with LLMs and MLOps. We made two critical hires in under a week, and both have become integral to our AI transformation. I won't use another firm for AI talent."</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testi-card">
+          <span class="company-tag">Qualcomm</span>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"Our offshore development team through ePace's India center cut our engineering costs by 65% while actually improving delivery velocity. The team in Hyderabad is exceptional — strong technical skills, great English communication, and fully aligned with our Agile sprints. Remarkable value."</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testi-card">
+          <span class="company-tag">Verizon</span>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"The cloud migration engineers ePace placed on our team were a perfect technical and cultural fit from day one. They had deep AWS and Kubernetes expertise and hit the ground running without any ramp-up time. ePace clearly has a rigorous vetting process — it shows."</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="testi-card featured">
+          <span class="company-tag">GE Digital</span>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"Hands down the best staffing firm we've worked with in 12 years of enterprise IT hiring. ePace's team understood our culture, our technical requirements, and our timeline better than firms we've used for years. The quality of candidates is consistently in the top tier."</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="testi-card">
+          <span class="company-tag">Motorola Solutions</span>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"When we needed to scale our embedded firmware team for a major product launch, ePace delivered 8 qualified engineers in under three weeks. Each one was pre-screened, technically sound, and ready for the pace of our environment. ePace is our go-to for hardware and embedded roles."</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="testi-card">
+          <span class="company-tag">Fujitsu America</span>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"What sets ePace apart is that they're genuinely invested in finding the right fit — not just any fit. They took the time to understand our company values and team dynamics before presenting candidates. Our retention rate with ePace placements is 96% — that says everything."</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       MARQUEE — TRUSTED CLIENTS
+       =================================================== -->
+  <div class="clients-strip">
+    <p class="clients-strip-label">Trusted by leading organizations</p>
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <!-- First set -->
+        <div class="marquee-item"><span>Dell Technologies</span></div>
+        <div class="marquee-item"><span>Verizon</span></div>
+        <div class="marquee-item"><span>Qualcomm</span></div>
+        <div class="marquee-item"><span>Motorola Solutions</span></div>
+        <div class="marquee-item"><span>GE Digital</span></div>
+        <div class="marquee-item"><span>Visa</span></div>
+        <div class="marquee-item"><span>Fujitsu America</span></div>
+        <div class="marquee-item"><span>AT&amp;T</span></div>
+        <div class="marquee-item"><span>Cisco</span></div>
+        <div class="marquee-item"><span>IBM</span></div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="marquee-item"><span>Dell Technologies</span></div>
+        <div class="marquee-item"><span>Verizon</span></div>
+        <div class="marquee-item"><span>Qualcomm</span></div>
+        <div class="marquee-item"><span>Motorola Solutions</span></div>
+        <div class="marquee-item"><span>GE Digital</span></div>
+        <div class="marquee-item"><span>Visa</span></div>
+        <div class="marquee-item"><span>Fujitsu America</span></div>
+        <div class="marquee-item"><span>AT&amp;T</span></div>
+        <div class="marquee-item"><span>Cisco</span></div>
+        <div class="marquee-item"><span>IBM</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       CANDIDATE TESTIMONIALS
+       =================================================== -->
+  <section class="candidate-testi-section">
+    <div class="container">
+
+      <div class="testi-section-head">
+        <div class="section-divider dark" style="margin-bottom:0;">
+          <div class="divider-line" style="background:var(--gray-200);"></div>
+          <div class="divider-label">Candidate Reviews</div>
+          <div class="divider-line" style="background:var(--gray-200);"></div>
+        </div>
+        <h2 style="font-size:2.2rem;color:var(--navy);margin:28px 0 12px;letter-spacing:-0.4px;">From Our Candidates</h2>
+        <p style="color:var(--gray-500);max-width:560px;margin:0 auto;font-size:1.05rem;line-height:1.75;">The professionals ePace has placed share their experience working with our recruiting team throughout the job search process.</p>
+      </div>
+
+      <div class="testi-cards-grid" style="margin-top:52px;grid-template-columns:repeat(3,1fr);">
+
+        <!-- Candidate 1 -->
+        <div class="testi-card-dark">
+          <div class="placed-badge"><span class="dot"></span> Placed by ePace</div>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"I submitted my resume on a Monday afternoon. By Wednesday I had an interview scheduled, and by Friday I had an offer for a Senior ML Engineer role at a great company. Five days from first contact to signed offer. ePace's network in the AI/ML space is genuinely impressive."</p>
+        </div>
+
+        <!-- Candidate 2 -->
+        <div class="testi-card-dark">
+          <div class="placed-badge"><span class="dot"></span> Placed by ePace</div>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"I've worked with several staffing firms and the difference with ePace is how they treat you as a person, not just a resume. My recruiter called me after every interview to debrief, coached me on negotiations, and genuinely celebrated when I got the offer. I felt respected throughout."</p>
+        </div>
+
+        <!-- Candidate 3 -->
+        <div class="testi-card-dark">
+          <div class="placed-badge"><span class="dot"></span> Placed by ePace</div>
+          <div class="big-quote">&ldquo;</div>
+          <div class="testi-stars">
+            <span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span><span class="s">&#9733;</span>
+          </div>
+          <p class="testi-quote">"What I appreciated most was that every opportunity my ePace recruiter sent me was actually relevant to my background and interests. No spam, no low-ball contracts, no bait-and-switch. Just well-matched roles with companies I actually wanted to work for. I landed my Cloud Architect role within 10 days."</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       CTA SECTION
+       =================================================== -->
+  <section class="testi-cta">
+    <div class="container">
+      <div class="testi-cta-inner">
+        <div class="testi-cta-badge">Join Our Success Stories</div>
+        <h2>Ready to Experience the<br/>ePace Difference?</h2>
+        <p>Whether you're hiring technology talent or seeking your next role, ePace Technologies is ready to exceed your expectations — just like we have for 2,000+ others.</p>
+        <div class="testi-cta-btns">
+          <a href="contact.html" class="btn btn-primary btn-lg">Hire Top Talent</a>
+          <a href="careers.html" class="btn btn-ghost btn-lg">Find Your Next Role</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo-white.png" alt="ePace Technologies" style="height:55px;width:auto;display:block;margin-bottom:18px;" />
+          <p>25+ years placing exceptional IT talent. Your partner for AI solutions, offshore development, and technology staffing.</p>
+          <div class="social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener">in</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener">f</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener">&#120143;</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Capabilities</h4><ul>
+          <li><a href="services.html#it-solutions">IT Consulting &amp; IT Staffing</a></li>
+          <li><a href="services.html#offshore-development">Offshore Development</a></li>
+          <li><a href="services.html#quality-ai-assurance">Quality &amp; AI Assurance</a></li>
+          <li><a href="services.html#agentic-ai-automation">Agentic AI &amp; Automation</a></li>
+          <li><a href="services.html#ai-powered-data-analytics">AI-Powered Data &amp; Analytics</a></li>
+          <li><a href="services.html#salesforce-agentforce">Salesforce &amp; Agentforce</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Company</h4><ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#giving-back">Giving Back</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="tel:9725258919">(972) 525-8919</a></li>
+          <li><a href="mailto:info@epacetech.com">info@epacetech.com</a></li>
+          <li><a href="#">Employee Portal</a></li>
+          <li><a href="#">Referral Program</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 ePace Technologies, Inc. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
